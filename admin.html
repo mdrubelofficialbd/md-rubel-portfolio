@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Md. Rubel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#0B1F42; --navy:#15315B; --ink:#22304A; --body:#40597E; --muted:#7186A6;
+    --pale:#EDF1F7; --line:#D8E0EC; --steel:#6E93C4; --orange:#E8490F; --gold:#E8A33D;
+    --ok:#1E7B34; --err:#B3261E;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Fraunces",Georgia,serif;background:var(--pale);color:var(--ink);font-size:16px;line-height:1.5}
+  h1,h2,h3,.disp{font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--deep)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  button{font-family:inherit;cursor:pointer}
+  .btn{display:inline-block;border:none;border-radius:999px;padding:11px 24px;font-size:15px;font-weight:600;text-decoration:none}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--deep)}
+  .btn-navy:disabled{opacity:.55;cursor:wait}
+  .btn-outline{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
+  .btn-danger{background:#fff;border:1.5px solid var(--err);color:var(--err)}
+  .btn-sm{padding:7px 16px;font-size:14px}
+  /* login */
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .login-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:36px 32px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(11,31,66,.10)}
+  .login-card h1{font-size:30px;margin:0 0 6px}
+  .login-card p.sub{color:var(--body);margin:0 0 22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--navy)}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--steel);outline-offset:1px;border-color:var(--steel)}
+  .field textarea{resize:vertical;min-height:74px}
+  .form-err{color:var(--err);font-size:14.5px;min-height:1.4em;margin:10px 0 0}
+  .form-note{color:var(--ok);font-size:14.5px;min-height:1.4em;margin:10px 0 0}
+  /* panel */
+  header.top{background:var(--deep);color:#fff}
+  header.top .wrap{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+  header.top h1{color:#fff;font-size:24px;margin:0;flex:1}
+  header.top .who{color:#C9D6EA;font-size:14.5px}
+  .tabs{background:#fff;border-bottom:1px solid var(--line)}
+  .tabs .wrap{display:flex;gap:8px}
+  .tab-btn{border:none;background:none;font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:16px;color:var(--muted);padding:14px 18px;border-bottom:3px solid transparent}
+  .tab-btn.on{color:var(--navy);border-bottom-color:var(--navy)}
+  main{padding:28px 0 60px}
+  .counts{color:var(--body);margin:0 0 18px;font-size:15.5px}
+  .counts b{color:var(--navy)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+  .card.unread{border-left:5px solid var(--gold)}
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .badge{background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;letter-spacing:.03em}
+  .badge.audit{background:var(--orange)}
+  .card-head time{color:var(--muted);font-size:14px;margin-left:auto}
+  .unread-dot{color:var(--gold);font-weight:700;font-size:13px}
+  dl.fields{display:grid;grid-template-columns:130px 1fr;gap:4px 14px;margin:0 0 14px;font-size:15px}
+  dl.fields dt{font-weight:600;color:var(--navy)}
+  dl.fields dd{margin:0;word-break:break-word;white-space:pre-wrap}
+  .card-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:36px;text-align:center;color:var(--muted)}
+  .proj-form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .proj-form .full{grid-column:1/-1}
+  .check{display:flex;align-items:center;gap:9px;font-weight:600;color:var(--navy);font-size:14.5px;padding-top:26px}
+  .check input{width:19px;height:19px}
+  .proj-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .proj-head h3{margin:0;font-size:19px}
+  .proj-head span{color:var(--muted);font-size:13.5px}
+  .hidden{display:none!important}
+  @media(max-width:640px){
+    dl.fields{grid-template-columns:1fr}
+    dl.fields dt{margin-top:8px}
+    .proj-form{grid-template-columns:1fr}
+    .check{padding-top:0;padding-bottom:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="login-wrap" id="loginView">
+  <form class="login-card" id="loginForm">
+    <h1>Admin Login</h1>
+    <p class="sub">Md. Rubel — website dashboard. Only you can sign in here.</p>
+    <div class="field"><label for="liEmail">Email</label><input id="liEmail" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="liPassword">Password</label><input id="liPassword" type="password" autocomplete="current-password" required></div>
+    <button type="submit" class="btn btn-navy" id="loginBtn" style="width:100%">Sign In</button>
+    <p class="form-err" id="loginErr" role="alert"></p>
+  </form>
+</div>
+
+<!-- ============ PANEL ============ -->
+<div id="panelView" class="hidden">
+  <header class="top"><div class="wrap">
+    <h1>Md. Rubel — Admin</h1>
+    <span class="who" id="whoEmail"></span>
+    <button class="btn btn-outline btn-sm" id="logoutBtn" type="button">Logout</button>
+  </div></header>
+  <div class="tabs"><div class="wrap">
+    <button class="tab-btn on" id="tabInboxBtn" type="button">Inbox</button>
+    <button class="tab-btn" id="tabProjectsBtn" type="button">Projects</button>
+  </div></div>
+  <main><div class="wrap">
+
+    <section id="inboxTab">
+      <p class="counts" id="inboxCounts"></p>
+      <p class="form-err" id="inboxErr" role="alert"></p>
+      <div id="inboxList"></div>
+    </section>
+
+    <section id="projectsTab" class="hidden">
+      <p class="form-note" id="projNote" role="status"></p>
+      <p class="form-err" id="projErr" role="alert"></p>
+      <div id="projectList"></div>
+      <div class="card">
+        <div class="proj-head"><h3>Add project</h3></div>
+        <form class="proj-form" id="addProjectForm">
+          <div class="field"><label>Title</label><input name="title" required></div>
+          <div class="field"><label>Category</label><select name="category"><option>Marketing</option><option>Website</option><option>Experience</option><option>Independent</option></select></div>
+          <div class="field full"><label>Description</label><textarea name="description"></textarea></div>
+          <div class="field"><label>Website URL (optional)</label><input name="url" type="url" placeholder="https://…"></div>
+          <div class="field"><label>Sort order</label><input name="sort_order" type="number" value="0"></div>
+          <label class="check"><input name="published" type="checkbox" checked> Published (visible on the website)</label>
+          <div class="field full" style="margin-top:6px"><button type="submit" class="btn btn-navy">Add Project</button></div>
+        </form>
+      </div>
+    </section>
+
+  </div></main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SB_URL = "https://impvaloabkpqddivoxls.supabase.co";
+  var SB_KEY = "sb_publishable_pSCWgz1l-sRSVR1nuOQlNw_-jYvcQ8q";
+  var STORE_KEY = "mr_admin_session";
+
+  /* ---------------- session ---------------- */
+  function loadSession(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || null; }
+    catch(e){ return null; }
+  }
+  function saveSession(s){
+    if (s) localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    else localStorage.removeItem(STORE_KEY);
+  }
+  function sessionFromAuth(data, fallbackEmail){
+    return {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+      email: (data.user && data.user.email) || fallbackEmail || ""
+    };
+  }
+  function authRequest(grantBody){
+    return fetch(SB_URL + "/auth/v1/token?grant_type=" + grantBody.grant_type, {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(grantBody.body)
+    }).then(function(res){
+      return res.json().then(function(data){
+        if (!res.ok) throw data;
+        return data;
+      });
+    });
+  }
+  function refreshSession(){
+    var s = loadSession();
+    if (!s || !s.refresh_token) return Promise.reject(new Error("no session"));
+    return authRequest({ grant_type: "refresh_token", body: { refresh_token: s.refresh_token } })
+      .then(function(data){
+        var ns = sessionFromAuth(data, s.email);
+        saveSession(ns);
+        return ns;
+      });
+  }
+  function ensureSession(){
+    var s = loadSession();
+    if (!s) return Promise.reject(new Error("no session"));
+    if (s.expires_at && s.expires_at - Date.now() > 60000) return Promise.resolve(s);
+    return refreshSession().catch(function(){ return s; });
+  }
+
+  /* ---------------- admin REST ---------------- */
+  function adminFetch(path, opts, retried){
+    opts = opts || {};
+    return ensureSession().then(function(s){
+      var headers = {
+        "apikey": SB_KEY,
+        "Authorization": "Bearer " + s.access_token,
+        "Content-Type": "application/json"
+      };
+      if (opts.method && opts.method !== "GET") headers["Prefer"] = "return=minimal";
+      return fetch(SB_URL + path, {
+        method: opts.method || "GET",
+        headers: headers,
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      }).then(function(res){
+        if (res.status === 401 && !retried){
+          return refreshSession().then(function(){
+            return adminFetch(path, opts, true);
+          }).catch(function(){
+            sessionExpired();
+            throw new Error("session expired");
+          });
+        }
+        if (!res.ok){
+          return res.json().catch(function(){ return {}; }).then(function(d){
+            throw new Error(d.message || d.msg || ("Request failed (" + res.status + ")"));
+          });
+        }
+        if (res.status === 204) return null;
+        return res.json().catch(function(){ return null; });
+      });
+    });
+  }
+
+  /* ---------------- views ---------------- */
+  var loginView = document.getElementById("loginView");
+  var panelView = document.getElementById("panelView");
+  function showLogin(note){
+    saveSession(null);
+    panelView.classList.add("hidden");
+    loginView.classList.remove("hidden");
+    if (note) document.getElementById("loginErr").textContent = note;
+  }
+  function sessionExpired(){ showLogin("Your session has expired — please sign in again."); }
+  function showPanel(email){
+    loginView.classList.add("hidden");
+    panelView.classList.remove("hidden");
+    document.getElementById("whoEmail").textContent = email || "";
+    loadInbox();
+    loadProjects();
+  }
+
+  /* ---------------- login ---------------- */
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = document.getElementById("loginBtn");
+    var err = document.getElementById("loginErr");
+    var email = document.getElementById("liEmail").value.trim();
+    var password = document.getElementById("liPassword").value;
+    err.textContent = "";
+    btn.disabled = true; btn.textContent = "Signing in…";
+    authRequest({ grant_type: "password", body: { email: email, password: password } })
+      .then(function(data){
+        var s = sessionFromAuth(data, email);
+        saveSession(s);
+        showPanel(s.email);
+      })
+      .catch(function(d){
+        var msg = (d && (d.error_description || d.msg || d.message)) || "Sign-in failed. Please check your email and password and try again.";
+        if (/invalid login credentials/i.test(msg)) msg = "Wrong email or password — please try again.";
+        err.textContent = msg;
+      })
+      .then(function(){ btn.disabled = false; btn.textContent = "Sign In"; });
+  });
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+    document.getElementById("loginErr").textContent = "";
+    showLogin("");
+  });
+
+  /* ---------------- tabs ---------------- */
+  var inboxTab = document.getElementById("inboxTab");
+  var projectsTab = document.getElementById("projectsTab");
+  document.getElementById("tabInboxBtn").addEventListener("click", function(){
+    this.classList.add("on"); document.getElementById("tabProjectsBtn").classList.remove("on");
+    inboxTab.classList.remove("hidden"); projectsTab.classList.add("hidden");
+  });
+  document.getElementById("tabProjectsBtn").addEventListener("click", function(){
+    this.classList.add("on"); document.getElementById("tabInboxBtn").classList.remove("on");
+    projectsTab.classList.remove("hidden"); inboxTab.classList.add("hidden");
+  });
+
+  /* ---------------- helpers ---------------- */
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtDate(iso){
+    try {
+      return new Date(iso).toLocaleString("en-GB", {
+        timeZone: "Asia/Dhaka", day: "numeric", month: "short", year: "numeric",
+        hour: "numeric", minute: "2-digit", hour12: true
+      }) + " (Dhaka)";
+    } catch(e){ return iso || ""; }
+  }
+
+  /* ---------------- inbox ---------------- */
+  var TYPE_LABELS = { audit: "Free Audit", enquiry: "Enquiry", contact: "Contact" };
+  var FIELD_LABELS = [
+    ["name", "Name"], ["company", "Company"], ["email", "Email"], ["phone", "Phone"],
+    ["website", "Website"], ["services", "Services"], ["budget", "Monthly budget"],
+    ["visitors", "Monthly visitors"], ["message", "Message"]
+  ];
+  var PAYLOAD_CONSUMED = { name:1, company:1, email:1, phone:1, website:1, services:1,
+    budget:1, visitors:1, message:1, service:1, goal:1, goals:1 };
+
+  function submissionCard(sub){
+    var rows = "";
+    FIELD_LABELS.forEach(function(pair){
+      var v = sub[pair[0]];
+      if (v != null && String(v).trim() !== "") {
+        rows += "<dt>" + pair[1] + "</dt><dd>" + esc(v) + "</dd>";
+      }
+    });
+    if (sub.payload && typeof sub.payload === "object"){
+      Object.keys(sub.payload).forEach(function(k){
+        if (PAYLOAD_CONSUMED[k]) return;
+        var v = sub.payload[k];
+        if (v == null || String(v).trim() === "") return;
+        var label = k.replace(/_/g, " ").replace(/^\w/, function(c){ return c.toUpperCase(); });
+        rows += "<dt>" + esc(label) + "</dt><dd>" + esc(v) + "</dd>";
+      });
+    }
+    var type = TYPE_LABELS[sub.form_type] || sub.form_type || "Message";
+    return '<article class="card' + (sub.is_read ? "" : " unread") + '" data-id="' + esc(sub.id) + '">' +
+      '<div class="card-head"><span class="badge' + (sub.form_type === "audit" ? " audit" : "") + '">' + esc(type) + "</span>" +
+      (sub.is_read ? "" : '<span class="unread-dot">● UNREAD</span>') +
+      "<time>" + esc(fmtDate(sub.created_at)) + "</time></div>" +
+      '<dl class="fields">' + rows + "</dl>" +
+      '<div class="card-actions">' +
+      '<button type="button" class="btn btn-outline btn-sm" data-act="toggle-read">' + (sub.is_read ? "Mark unread" : "Mark as read") + "</button>" +
+      '<button type="button" class="btn btn-danger btn-sm" data-act="delete">Delete</button>' +
+      "</div></article>";
+  }
+
+  function loadInbox(){
+    var list = document.getElementById("inboxList");
+    var counts = document.getElementById("inboxCounts");
+    var err = document.getElementById("inboxErr");
+    err.textContent = "";
+    return adminFetch("/rest/v1/submissions?select=*&order=created_at.desc")
+      .then(function(rows){
+        rows = rows || [];
+        var unread = rows.filter(function(r){ return !r.is_read; }).length;
+        counts.innerHTML = "<b>" + rows.length + "</b> submission" + (rows.length === 1 ? "" : "s") +
+          " · <b>" + unread + "</b> unread";
+        list.innerHTML = rows.length ? rows.map(submissionCard).join("")
+          : '<div class="empty">No submissions yet. New messages from your website forms will appear here.</div>';
+      })
+      .catch(function(e){
+        if (e.message !== "session expired") err.textContent = "Could not load the inbox: " + e.message;
+      });
+  }
+
+  document.getElementById("inboxList").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var card = btn.closest("[data-id]");
+    var id = card.getAttribute("data-id");
+    var act = btn.getAttribute("data-act");
+    if (act === "delete"){
+      if (!confirm("Delete this submission permanently?")) return;
+      adminFetch("/rest/v1/submissions?id=eq." + encodeURIComponent(id), { method: "DELETE" })
+        .then(loadInbox)
+        .catch(function(err){ document.getElementById("inboxErr").textContent = "Delete failed: " + err.message; });
+    } else if (act === "toggle-read"){
+      var nowRead = card.classList.contains("unread");
+      adminFetch("/rest/v1/submissions?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", body: { is_read: nowRead }
+      }).then(loadInbox)
+        .catch(function(err){ document.getElementById("inboxErr").textContent = "Update failed: " + err.message; });
+    }
+  });
+
+  /* ---------------- projects ---------------- */
+  var CATEGORIES = ["Marketing", "Website", "Experience", "Independent"];
+  function categoryOptions(current){
+    return CATEGORIES.map(function(c){
+      return '<option' + (c === current ? " selected" : "") + ">" + c + "</option>";
+    }).join("");
+  }
+  function projectCard(p){
+    return '<div class="card"><form class="proj-form" data-proj-id="' + esc(p.id) + '">' +
+      '<div class="proj-head full" style="grid-column:1/-1"><h3>' + esc(p.title || "Untitled") + '</h3><span>' + (p.published ? "Published" : "Hidden") + "</span></div>" +
+      '<div class="field"><label>Title</label><input name="title" value="' + esc(p.title || "") + '" required></div>' +
+      '<div class="field"><label>Category</label><select name="category">' + categoryOptions(p.category) + "</select></div>" +
+      '<div class="field full"><label>Description</label><textarea name="description">' + esc(p.description || "") + "</textarea></div>" +
+      '<div class="field"><label>Website URL (optional)</label><input name="url" type="url" value="' + esc(p.url || "") + '" placeholder="https://…"></div>' +
+      '<div class="field"><label>Sort order</label><input name="sort_order" type="number" value="' + esc(p.sort_order == null ? 0 : p.sort_order) + '"></div>' +
+      '<label class="check"><input name="published" type="checkbox"' + (p.published ? " checked" : "") + "> Published</label>" +
+      '<div class="field full" style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button type="submit" class="btn btn-navy btn-sm">Save</button>' +
+      '<button type="button" class="btn btn-danger btn-sm" data-del="' + esc(p.id) + '">Delete</button>' +
+      "</div></form></div>";
+  }
+  function projPayload(form){
+    var fd = new FormData(form);
+    return {
+      title: String(fd.get("title") || "").trim(),
+      category: String(fd.get("category") || "Marketing"),
+      description: String(fd.get("description") || "").trim(),
+      url: String(fd.get("url") || "").trim(),
+      sort_order: parseInt(fd.get("sort_order"), 10) || 0,
+      published: !!fd.get("published")
+    };
+  }
+  function projDone(msg){
+    document.getElementById("projNote").textContent = msg;
+    document.getElementById("projErr").textContent = "";
+    loadProjects();
+  }
+  function projFail(e){
+    if (e.message !== "session expired")
+      document.getElementById("projErr").textContent = "Something went wrong: " + e.message;
+  }
+  function loadProjects(){
+    return adminFetch("/rest/v1/projects?select=*&order=sort_order.asc,created_at.asc")
+      .then(function(rows){
+        rows = rows || [];
+        document.getElementById("projectList").innerHTML = rows.length ? rows.map(projectCard).join("")
+          : '<div class="empty">No projects yet. Add your first project below.</div>';
+      })
+      .catch(projFail);
+  }
+  document.getElementById("projectList").addEventListener("submit", function(e){
+    e.preventDefault();
+    var form = e.target;
+    var id = form.getAttribute("data-proj-id");
+    adminFetch("/rest/v1/projects?id=eq." + encodeURIComponent(id), {
+      method: "PATCH", body: projPayload(form)
+    }).then(function(){ projDone("Saved ✓"); }).catch(projFail);
+  });
+  document.getElementById("projectList").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-del]");
+    if (!btn) return;
+    if (!confirm("Delete this project permanently?")) return;
+    adminFetch("/rest/v1/projects?id=eq." + encodeURIComponent(btn.getAttribute("data-del")), { method: "DELETE" })
+      .then(function(){ projDone("Deleted ✓"); }).catch(projFail);
+  });
+  document.getElementById("addProjectForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var form = e.target;
+    adminFetch("/rest/v1/projects", { method: "POST", body: projPayload(form) })
+      .then(function(){ form.reset(); projDone("Project added ✓"); }).catch(projFail);
+  });
+
+  /* ---------------- boot ---------------- */
+  var s = loadSession();
+  if (s && s.access_token){
+    if (s.expires_at && s.expires_at - Date.now() > 60000){
+      showPanel(s.email);
+    } else {
+      refreshSession()
+        .then(function(ns){ showPanel(ns.email); })
+        .catch(function(){ showLogin(""); });
+    }
+  }
+})();
+</script>
+</body>
+</html>
