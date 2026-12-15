@@ -1,6 +1,27 @@
 (function(){
   "use strict";
   var serviceSelect = document.getElementById("fService");
+  function mrShowSuccess(form, heading, line){
+    var panel = form.parentNode.querySelector(".form-success-panel");
+    if (!panel){
+      panel = document.createElement("div");
+      panel.className = "form-success-panel";
+      panel.setAttribute("role", "status");
+      panel.innerHTML = '<div class="fs-check" aria-hidden="true">&#10003;</div><h3></h3><p></p><button type="button" class="btn btn-navy fs-again">Send another message</button>';
+      form.parentNode.insertBefore(panel, form.nextSibling);
+      panel.querySelector(".fs-again").addEventListener("click", function(){
+        panel.hidden = true;
+        form.hidden = false;
+        var first = form.querySelector("select, input, textarea");
+        if (first) first.focus();
+      });
+    }
+    panel.querySelector("h3").textContent = heading;
+    panel.querySelector("p").textContent = line;
+    form.hidden = true;
+    panel.hidden = false;
+    panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
 /* ---------- direct form delivery (Supabase) ----------
      Both the homepage enquiry form and the contact form send straight to
      Md. Rubel's inbox database. The publishable key is public by design;
@@ -37,8 +58,8 @@ function wireDirectForm(formId, btnId, noteId, readFields){
       btn.textContent = "Sending\u2026";
       if (note) note.textContent = "";
       window.MR_SUBMIT(data).then(function(){
-        if (note) note.textContent = "Thank you \u2014 your enquiry has been sent directly to Md. Rubel. He replies within 1 business day.";
         form.reset();
+        mrShowSuccess(form, "Thank you \u2014 message sent.", "Your enquiry has been sent directly to Md. Rubel. He reads every message personally and replies within 1 business day.");
       }).catch(function(){
         if (note) note.textContent = "Sorry \u2014 sending failed. Please email your enquiry directly to rubel.sbmc1207@gmail.com instead.";
       }).then(function(){
@@ -143,10 +164,8 @@ var auditFormEl = document.getElementById("auditForm");
         budget: fields.budget, visitors: fields.visitors, message: fields.goals,
         payload: fields
       }).then(function(){
-        var panel = document.getElementById("aSuccess");
-        panel.hidden = false;
-        panel.scrollIntoView({behavior:"smooth", block:"nearest"});
         auditFormEl.reset();
+        mrShowSuccess(auditFormEl, "Request received \u2014 thank you!", "Your audit request has been sent directly to Md. Rubel. He will review your marketing and get back to you within 1 business day. Prefer email? Write to rubel.sbmc1207@gmail.com.");
         auditFormEl.querySelectorAll(".af-pill.on").forEach(function(p){
           p.classList.remove("on");
           p.setAttribute("aria-pressed", "false");

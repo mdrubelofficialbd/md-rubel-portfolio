@@ -531,3 +531,11 @@ footer .fbrand .logo-img-w{display:block;height:36px;width:195px;background:url(
 .article-cta p{color:var(--steel-soft)}
 .article-cta .hero-cta{justify-content:flex-start;margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
 @media(max-width:600px){.article-cta{padding:32px 24px}}
+/* ---------- form success panel (replaces form after send) ---------- */
+form[hidden]{display:none!important}
+.form-success-panel{background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:48px 36px;text-align:center}
+.form-success-panel[hidden]{display:none}
+.fs-check{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;background:var(--navy);color:#fff;font-size:32px;line-height:64px;font-weight:700}
+.form-success-panel h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;color:var(--navy);font-size:clamp(28px,3.4vw,38px);margin:0 0 14px}
+.form-success-panel p{color:var(--body);font-size:17px;line-height:1.65;margin:0 auto 30px;max-width:460px}
+@media(max-width:600px){.form-success-panel{padding:36px 24px}}
