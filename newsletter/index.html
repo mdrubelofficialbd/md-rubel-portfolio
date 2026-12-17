@@ -87,52 +87,82 @@
 <div class="view active" data-view="newsletter">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <div class="nl">
-  <section class="nl-hero"><div class="nl-col">
-    <p class="nl-eyebrow">Md. Rubel-এর সাপ্তাহিক নিউজলেটার</p>
-    <h1>Business Info Insight</h1>
-    <p class="nl-promise">প্রতি সপ্তাহে একটা ইমেইল — বিশ্বের সেরা ব্যবসার আইডিয়া, মার্কেটিং কৌশল আর AI আপডেট, বাংলাদেশে কাজে লাগানোর প্ল্যানসহ।</p>
-    <a class="nl-join" href="#subscribe">সাবস্ক্রাইব করুন — ৳২৯৯/বছর</a>
-    <div class="nl-stats">
-      <div class="nl-stat"><b>প্রতি সপ্তাহে</b><span>একটা ইমেইল, সরাসরি আপনার ইনবক্সে</span></div>
-      <div class="nl-stat"><b>ব্যবসা · AI · মার্কেটিং</b><span>আইডিয়া থেকে বাস্তবায়ন পর্যন্ত পুরো প্ল্যান</span></div>
-      <div class="nl-stat"><b>বাংলাদেশের জন্য</b><span>বিশ্বের ব্যবসা, আমাদের বাজারে করার উপায়সহ</span></div>
+  <section class="nl-hero"><div class="nl-wrap"><div class="nl-hero-grid">
+    <div>
+      <h1>Business Info<br>Insight</h1>
+      <div class="nl-rule"></div>
+      <p class="nl-promise">প্রতি সপ্তাহে একটা ইমেইল — বিশ্বের সেরা ব্যবসার আইডিয়া, মার্কেটিং কৌশল আর AI আপডেট, বাংলাদেশে কাজে লাগানোর প্ল্যানসহ। যারা কিছু শুরু করতে চান, আর শুরু করে আরও ভালো করতে চান — তাদের জন্য।</p>
+      <div class="nl-author">
+        <span class="nl-avatar" role="img" aria-label="Md. Rubel"></span>
+        <div><b>লিখছেন Md. Rubel</b><span>Digital Marketing Specialist · ঢাকা, বাংলাদেশ</span></div>
+      </div>
+      <div class="nl-stats">
+        <div class="nl-stat"><b>প্রতি সপ্তাহে</b><span>একটি ইমেইল</span></div>
+        <div class="nl-stat"><b>বাংলায়</b><span>সহজ ভাষায়</span></div>
+        <div class="nl-stat"><b>২৯৯ টাকা</b><span>পুরো এক বছর</span></div>
+      </div>
+    </div>
+    <div class="nl-card" id="subscribe">
+      <div class="nl-toggle" role="tablist" aria-label="আপনি কোথা থেকে সাবস্ক্রাইব করছেন">
+        <button type="button" class="active" id="nlTabBd">বাংলাদেশ</button>
+        <button type="button" id="nlTabOut">বাংলাদেশের বাইরে</button>
+      </div>
+      <p class="nl-price">299 BDT<small>a year</small></p>
+      <p class="nl-perweek">সপ্তাহে ৬ টাকারও কম।</p>
+      <p class="nl-paymethod">বিকাশে পেমেন্ট।</p>
+      <div id="nlBdBlock">
+        <p class="nl-pay-note"><b>বিকাশ (পার্সোনাল) 01860-014765</b> নম্বরে ২৯৯ টাকা Send Money করুন। তারপর নিচের ফর্মে আপনার বিকাশ নম্বর ও Transaction ID দিন — পেমেন্ট মিলিয়ে দেখে সাবস্ক্রিপশন চালু করা হবে।</p>
+        <form id="newsletterForm" novalidate>
+          <div class="nl-field"><label for="nlName">আপনার নাম</label><input id="nlName" name="name" type="text" autocomplete="name" placeholder="যেমন: মো. রুবেল" /></div>
+          <div class="nl-field"><label for="nlEmail">ইমেইল</label><input id="nlEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+          <div class="nl-field"><label for="nlMobile">মোবাইল নম্বর</label><input id="nlMobile" name="mobile" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" /></div>
+          <div class="nl-field"><label for="nlBkash">যে নম্বর থেকে বিকাশ পাঠিয়েছেন</label><input id="nlBkash" name="bkash" type="tel" placeholder="01XXXXXXXXX" /></div>
+          <div class="nl-field"><label for="nlTrx">Transaction ID</label><input id="nlTrx" name="trxid" type="text" placeholder="যেমন: 9HX7K2LMNP" /></div>
+          <button type="submit" class="nl-submit" id="nlSendBtn">বছরে ২৯৯ টাকায় যোগ দিন</button>
+          <p class="nl-form-note" id="nlNote" role="alert"></p>
+        </form>
+      </div>
+      <p class="nl-outside-note" id="nlOutsideNote" hidden>বাংলাদেশের বাইরে থেকে পেমেন্টের ব্যবস্থা শীঘ্রই চালু হবে। আপাতত যোগ দিতে চাইলে ইমেইল করুন: <b>rubel.sbmc1207@gmail.com</b></p>
+      <p class="nl-card-note">কোনো অটো-রিনিউ নেই।</p>
+    </div>
+  </div></div></section>
+
+  <section class="nl-sec"><div class="nl-wrap">
+    <div class="nl-sec-head">
+      <h2>কী কী বিষয়ে ইমেইল পাবেন</h2>
+      <p>যেসব বিষয়ে ইমেইল আসতে পারে, তার নমুনা সাবজেক্ট লাইন।</p>
+    </div>
+    <div class="nl-inbox">
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">অফিসে কফি পৌঁছে দেওয়ার ব্যবসা — দোকান ছাড়াই মাসিক আয়</span><span class="nl-day">সাপ্তাহিক</span></div>
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">ছোট বাজেটে Meta Ads: প্রথম ৭ দিনের পরীক্ষা কীভাবে সাজাবেন</span><span class="nl-day">সাপ্তাহিক</span></div>
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">লিড আসছে কিন্তু বিক্রি হচ্ছে না? ফলো-আপের সহজ সিস্টেম</span><span class="nl-day">সাপ্তাহিক</span></div>
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">AI টুল দিয়ে একা একাই ছোট টিমের কাজ সামলানো</span><span class="nl-day">সাপ্তাহিক</span></div>
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">বিজ্ঞাপনে টাকা নষ্টের ৫টা সাধারণ ভুল</span><span class="nl-day">সাপ্তাহিক</span></div>
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">Google-এ নিজের ব্যবসা খুঁজে পাওয়া যাচ্ছে না কেন</span><span class="nl-day">সাপ্তাহিক</span></div>
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">WhatsApp-এ অর্ডার নেওয়ার ঝামেলাহীন ব্যবস্থা</span><span class="nl-day">সাপ্তাহিক</span></div>
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">ছোট গুদাম থেকে অনলাইন বিক্রি শুরু করার হিসাব</span><span class="nl-day">সাপ্তাহিক</span></div>
+        <div class="nl-row"><span class="nl-sender">Md. Rubel</span><span class="nl-subject">বিশ্বের একটা সাবস্ক্রিপশন ব্যবসা, বাংলাদেশে কীভাবে চলবে</span><span class="nl-day">সাপ্তাহিক</span></div>
     </div>
   </div></section>
 
-  <section class="nl-sec"><div class="nl-col">
-    <h2>কী কী পাবেন</h2>
-    <p class="nl-lede">প্রতিটা সংখ্যায় একটা বিষয় ধরে গভীরে যাওয়া হয় — শুধু খবর নয়, কাজে লাগানোর মতো প্ল্যান। যেমন ধরুন:</p>
-    <ul class="nl-topics">
-        <li><span class="nl-num">01</span><div><b>একটা ব্যবসা, শুরু থেকে শেষ পর্যন্ত</b><span>প্রতি সংখ্যায় একটা ব্যবসার আইডিয়া — কোথা থেকে শুরু, কত খরচ, কীভাবে কাস্টমার পাবেন, বাংলাদেশে কীভাবে চালাবেন।</span></div></li>
-        <li><span class="nl-num">02</span><div><b>বিশ্বে চলছে এমন ব্যবসা, বাংলাদেশের মতো করে</b><span>বাইরের দেশে সফল ব্যবসার মডেল খুঁজে বের করে সেটা আমাদের বাজারে কীভাবে কাজ করবে, সেই প্ল্যান।</span></div></li>
-        <li><span class="nl-num">03</span><div><b>মার্কেটিংয়ের কাজের কৌশল</b><span>Meta Ads, Google Ads, SEO আর লিড জেনারেশনের এমন কৌশল যা নিজে নিজেই প্রয়োগ করতে পারবেন।</span></div></li>
-        <li><span class="nl-num">04</span><div><b>AI দিয়ে সময় বাঁচানো</b><span>কোন AI টুল আসলে কাজের, কোনটা শুধু হাইপ — আর ব্যবসায় সেগুলো ব্যবহারের বাস্তব উপায়।</span></div></li>
-        <li><span class="nl-num">05</span><div><b>টাকা নষ্ট করা ভুলগুলো</b><span>ব্যবসা আর বিজ্ঞাপনে সবচেয়ে বেশি টাকা নষ্ট হয় যেসব ভুলে, সেগুলো আগে থেকে চেনা আর এড়ানোর উপায়।</span></div></li>
-    </ul>
-  </div></section>
-
-  <section class="nl-sec pale"><div class="nl-col">
-    <h2>কোনো সপ্তাহই একরকম নয়</h2>
-    <p class="nl-lede">প্রতি সপ্তাহে ঠিক করা হয় ওই সপ্তাহের ইমেইল কী নিয়ে হবে। যেকোনো সপ্তাহে আসতে পারে:</p>
-    <div class="nl-cats">
+  <section class="nl-pale"><div class="nl-wrap"><div class="nl-pale-grid">
+    <div>
+      <h2>প্রতি সপ্তাহে<br>নতুন বিষয়</h2>
+      <p class="nl-lede">প্রতি সপ্তাহে ঠিক করা হয় ওই সপ্তাহের ইমেইল কী নিয়ে হবে। যেকোনো সপ্তাহে আসতে পারে:</p>
         <div class="nl-cat"><h3>Business Ideas</h3><p>একটা ব্যবসার আইডিয়া ধরে শূন্য থেকে চালু করা পর্যন্ত পুরো রাস্তাটা — খরচ, কাস্টমার, ঝুঁকি সবসহ।</p></div>
         <div class="nl-cat"><h3>AI</h3><p>AI-তে কী বদলাল, আর সেটা দিয়ে আপনি কীভাবে দ্রুত কাজ করবেন বা আয় বাড়াবেন।</p></div>
         <div class="nl-cat"><h3>Marketing</h3><p>এমন মার্কেটিং কৌশল যা সবার চেষ্টা করা উচিত — নিজে করার মতো করে বুঝিয়ে দেওয়া।</p></div>
         <div class="nl-cat"><h3>Productivity</h3><p>সপ্তাহটা আরও কাজে লাগানোর উপায় — যেসব কাজ করা উচিত অথচ আমরা করি না।</p></div>
     </div>
-  </div></section>
-
-  <section class="nl-sec"><div class="nl-col">
-    <h2 style="text-align:center">একটা সংখ্যা দেখতে কেমন</h2>
-    <p class="nl-lede" style="margin-left:auto;margin-right:auto;text-align:center">নিচে একটা নমুনা দেওয়া হলো — আসল সংখ্যাগুলো এমনই সহজ ভাষায়, কাজের কথা দিয়ে সাজানো থাকবে।</p>
     <div class="nl-sample">
       <div class="nl-sample-head">
-        <p class="nl-from">Business Info Insight · Md. Rubel</p>
-        <p class="nl-subj">বিষয়: ছোট শহরে কফি শপ নয় — অফিসে কফি পৌঁছে দেওয়ার ব্যবসা</p>
+        <span class="nl-avatar" role="img" aria-label="Md. Rubel"></span>
+        <div><b>Md. Rubel</b> <span class="nl-mail">&lt;rubel.sbmc1207@gmail.com&gt;</span><span class="nl-tome">আপনাকে · বিষয়: অফিসে কফি পৌঁছে দেওয়ার ব্যবসা</span></div>
       </div>
       <div class="nl-sample-body">
         <p>আসসালামু আলাইকুম। এই সপ্তাহের আইডিয়াটা সহজ: কফি শপ খুলতে লাখ লাখ টাকা লাগে, কিন্তু অফিসে অফিসে কফি পৌঁছে দিতে লাগে একটা ভালো মেশিন আর বিশ্বাসযোগ্য সার্ভিস।</p>
-        <p><b>মডেলটা এমন:</b> ঢাকার ছোট-মাঝারি অফিসগুলোতে প্রতিদিন সকালে ফ্রেশ কফি পৌঁছে দেওয়া, মাসিক প্যাকেজে। অফিসের জন্য ঝামেলা কম, আপনার জন্য প্রতি মাসে নির্দিষ্ট আয়।</p>
+        <p class="nl-label">মডেলটা এমন</p>
+        <p>ঢাকার ছোট-মাঝারি অফিসগুলোতে প্রতিদিন সকালে ফ্রেশ কফি পৌঁছে দেওয়া, মাসিক প্যাকেজে। অফিসের জন্য ঝামেলা কম, আপনার জন্য প্রতি মাসে নির্দিষ্ট আয়।</p>
         <ul>
           <li><b>শুরু করতে যা লাগবে:</b> একটা এসপ্রেসো মেশিন, ভালো মানের বিন, আর প্রথম ৫টা অফিসের সঙ্গে কথা বলার সাহস।</li>
           <li><b>কাস্টমার পাবেন কীভাবে:</b> প্রথম সপ্তাহ ফ্রি ট্রায়াল — অফিস ম্যানেজার নিজে খেয়ে দেখলেই সিদ্ধান্ত সহজ হয়।</li>
@@ -141,47 +171,37 @@
         <p>পুরো হিসাবটা — মেশিনের দাম, প্রতি কাপের খরচ, মাসে কত অফিস হলে লাভ শুরু — এই সংখ্যাতেই ধাপে ধাপে দেওয়া আছে।</p>
         <p>আগামী সপ্তাহে আবার দেখা হচ্ছে।<br>— Md. Rubel</p>
       </div>
+      <div class="nl-sample-foot">নমুনা সংখ্যা, সংক্ষেপিত।</div>
     </div>
-    <p class="nl-sample-note">এটি একটি নমুনা সংখ্যা, ধারণা দেওয়ার জন্য।</p>
-  </div></section>
+  </div></div></section>
 
-  <section class="nl-sec" id="subscribe"><div class="nl-col">
-    <div class="nl-price-block">
-      <h2 style="text-align:center">দাম</h2>
-      <p class="nl-price">৳২৯৯ <span style="font-size:.45em;color:var(--muted)">/ বছর</span></p>
-      <p class="nl-price-sub">সপ্তাহে ৬ টাকারও কম — একবার পেমেন্ট, পুরো এক বছর প্রতি সপ্তাহে ইমেইল।</p>
-      <a class="nl-join" href="#nl-form">Business Info Insight-এ যোগ দিন</a>
-      <div class="nl-form-wrap" id="nl-form">
-        <h3>সাবস্ক্রাইব করুন</h3>
-        <p class="nl-form-lede">বিকাশে পেমেন্ট করে নিচের তথ্যগুলো দিন। পেমেন্ট মিলিয়ে দেখে আপনার সাবস্ক্রিপশন চালু করা হবে, আর পরের সংখ্যা থেকেই ইমেইল পেতে শুরু করবেন।</p>
-        <p class="nl-pay-note"><b>বিকাশ (পার্সোনাল) 01860-014765</b> নম্বরে ২৯৯ টাকা Send Money করুন। তারপর নিচের ফর্মে আপনার বিকাশ নম্বর ও Transaction ID দিয়ে পাঠান — পেমেন্ট মিলিয়ে দেখে সাবস্ক্রিপশন চালু করা হবে।</p>
-        <form id="newsletterForm" novalidate>
-          <div class="nl-field"><label for="nlName">আপনার নাম *</label><input id="nlName" name="name" type="text" autocomplete="name" placeholder="যেমন: মো. রুবেল" /></div>
-          <div class="nl-field"><label for="nlEmail">ইমেইল *</label><input id="nlEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
-          <div class="nl-field"><label for="nlMobile">মোবাইল নম্বর *</label><input id="nlMobile" name="mobile" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" /></div>
-          <div class="nl-field"><label for="nlBkash">যে নম্বর থেকে বিকাশ পাঠিয়েছেন *</label><input id="nlBkash" name="bkash" type="tel" placeholder="01XXXXXXXXX" /></div>
-          <div class="nl-field"><label for="nlTrx">Transaction ID *</label><input id="nlTrx" name="trxid" type="text" placeholder="যেমন: 9HX7K2LMNP" /></div>
-          <button type="submit" class="nl-submit" id="nlSendBtn">সাবস্ক্রিপশন নিশ্চিত করুন</button>
-          <p class="nl-form-note" id="nlNote" role="alert"></p>
-        </form>
-      </div>
+  <section class="nl-questions"><div class="nl-wrap"><div class="nl-q-grid">
+    <div>
+      <h2>প্রশ্ন</h2>
+      <p class="nl-q-price">২৯৯ টাকা বছরে।<br>সপ্তাহে ৬ টাকারও কম।</p>
+      <a class="nl-q-btn" href="#subscribe">Business Info Insight-এ যোগ দিন</a>
     </div>
-  </div></section>
-
-  <section class="nl-sec"><div class="nl-col">
-    <h2 style="text-align:center">প্রশ্নোত্তর</h2>
-    <div class="nl-faqs" style="margin-top:40px">
-        <div class="nl-faq"><h3>দাম কত?</h3><p>বছরে ২৯৯ টাকা। একবার পেমেন্ট করলেই পুরো এক বছর প্রতি সপ্তাহে ইমেইল পাবেন।</p></div>
-        <div class="nl-faq"><h3>কীভাবে পেমেন্ট করব?</h3><p>বিকাশে পেমেন্ট করে নিচের ফর্মে আপনার নাম, ইমেইল, মোবাইল নম্বর, যে নম্বর থেকে বিকাশ পাঠিয়েছেন সেই নম্বর আর Transaction ID দিন। পেমেন্ট মিলিয়ে দেখে আপনার সাবস্ক্রিপশন চালু করা হবে।</p></div>
-        <div class="nl-faq"><h3>নিজে নিজে রিনিউ হবে কি?</h3><p>না। বিকাশে কোনো অটো-চার্জ হয় না। আপনার বছর শেষ হওয়ার আগে ইমেইলে জানিয়ে দেওয়া হবে — চাইলে আবার পেমেন্ট করে রিনিউ করবেন, না চাইলে কিছুই কাটা হবে না।</p></div>
-        <div class="nl-faq"><h3>প্রথম ইমেইল কবে আসবে?</h3><p>পেমেন্ট নিশ্চিত হওয়ার পরের সাপ্তাহিক সংখ্যা থেকেই আপনার ইমেইলে পৌঁছাবে।</p></div>
-        <div class="nl-faq"><h3>কোন ভাষায় লেখা?</h3><p>বাংলায় — সহজ ভাষায়, ফোনে আরাম করে পড়া যায় এমনভাবে। ব্যবসা আর মার্কেটিংয়ের ইংরেজি শব্দগুলো যেখানে দরকার সেখানে থাকবে, বুঝিয়ে দেওয়াসহ।</p></div>
-        <div class="nl-faq"><h3>বন্ধ করতে চাইলে?</h3><p>প্রতিটা ইমেইলের নিচে আনসাবস্ক্রাইবের ব্যবস্থা থাকবে। এক ক্লিকেই বন্ধ — আর কোনো ইমেইল যাবে না।</p></div>
+    <div>
+        <details class="nl-faq"><summary>দাম কত?</summary><p>বছরে ২৯৯ টাকা। একবার পেমেন্ট করলেই পুরো এক বছর প্রতি সপ্তাহে ইমেইল পাবেন।</p></details>
+        <details class="nl-faq"><summary>কীভাবে পেমেন্ট করব?</summary><p>বিকাশে পেমেন্ট করে নিচের ফর্মে আপনার নাম, ইমেইল, মোবাইল নম্বর, যে নম্বর থেকে বিকাশ পাঠিয়েছেন সেই নম্বর আর Transaction ID দিন। পেমেন্ট মিলিয়ে দেখে আপনার সাবস্ক্রিপশন চালু করা হবে।</p></details>
+        <details class="nl-faq"><summary>নিজে নিজে রিনিউ হবে কি?</summary><p>না। বিকাশে কোনো অটো-চার্জ হয় না। আপনার বছর শেষ হওয়ার আগে ইমেইলে জানিয়ে দেওয়া হবে — চাইলে আবার পেমেন্ট করে রিনিউ করবেন, না চাইলে কিছুই কাটা হবে না।</p></details>
+        <details class="nl-faq"><summary>প্রথম ইমেইল কবে আসবে?</summary><p>পেমেন্ট নিশ্চিত হওয়ার পরের সাপ্তাহিক সংখ্যা থেকেই আপনার ইমেইলে পৌঁছাবে।</p></details>
+        <details class="nl-faq"><summary>কোন ভাষায় লেখা?</summary><p>বাংলায় — সহজ ভাষায়, ফোনে আরাম করে পড়া যায় এমনভাবে। ব্যবসা আর মার্কেটিংয়ের ইংরেজি শব্দগুলো যেখানে দরকার সেখানে থাকবে, বুঝিয়ে দেওয়াসহ।</p></details>
+        <details class="nl-faq"><summary>বন্ধ করতে চাইলে?</summary><p>প্রতিটা ইমেইলের নিচে আনসাবস্ক্রাইবের ব্যবস্থা থাকবে। এক ক্লিকেই বন্ধ — আর কোনো ইমেইল যাবে না।</p></details>
     </div>
-  </div></section>
+  </div></div></section>
 </div>
 <script>
 (function(){
+  var tabBd=document.getElementById("nlTabBd"), tabOut=document.getElementById("nlTabOut");
+  var bdBlock=document.getElementById("nlBdBlock"), outNote=document.getElementById("nlOutsideNote");
+  function setTab(outside){
+    tabBd.classList.toggle("active",!outside);
+    tabOut.classList.toggle("active",outside);
+    bdBlock.hidden=outside;
+    outNote.hidden=!outside;
+  }
+  if(tabBd&&tabOut){ tabBd.addEventListener("click",function(){setTab(false);}); tabOut.addEventListener("click",function(){setTab(true);}); }
   var form=document.getElementById("newsletterForm");
   if(!form) return;
   form.addEventListener("submit",function(e){
@@ -205,11 +225,12 @@
       form.reset();
       var panel=document.createElement("div");
       panel.className="form-success-panel"; panel.setAttribute("role","status");
-      panel.innerHTML='<div class="fs-check" aria-hidden="true">&#10003;</div><h3>ধন্যবাদ — সাবস্ক্রিপশন পেয়েছি!</h3><p>পেমেন্ট মিলিয়ে দেখে আপনার সাবস্ক্রিপশন চালু করা হবে। পরের সংখ্যা থেকেই Business Info Insight আপনার ইমেইলে পৌঁছাবে। কোনো সমস্যা হলে rubel.sbmc1207@gmail.com-এ ইমেইল করুন।</p><button type="button" class="btn btn-navy fs-again">আরেকটি সাবস্ক্রিপশন করুন</button>';
+      panel.innerHTML='<div class="fs-check" aria-hidden="true">&#10003;</div><h3>ধন্যবাদ — সাবস্ক্রিপশন পেয়েছি!</h3><p>পেমেন্ট মিলিয়ে দেখে আপনার সাবস্ক্রিপশন চালু করা হবে। পরের সংখ্যা থেকেই Business Info Insight আপনার ইমেইলে পৌঁছাবে। কোনো সমস্যা হলে rubel.sbmc1207@gmail.com-এ ইমেইল করুন।</p><button type="button" class="btn btn-navy fs-again">আরেকটি সাবস্ক্রাইব করুন</button>';
       form.parentNode.insertBefore(panel,form.nextSibling);
       form.hidden=true;
       panel.querySelector(".fs-again").addEventListener("click",function(){
         panel.hidden=true; form.hidden=false;
+        btn.disabled=false; btn.textContent=original;
         var first=form.querySelector("input"); if(first) first.focus();
       });
       panel.scrollIntoView({behavior:"smooth",block:"nearest"});
