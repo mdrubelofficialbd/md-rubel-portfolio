@@ -655,3 +655,30 @@ form[hidden]{display:none!important}
 .nl-faq h3{color:var(--navy);font-size:20px;margin:0 0 10px}
 .nl-faq p{color:var(--body);font-size:17px;line-height:1.75;margin:0}
 @media(max-width:760px){.nl-stats,.nl-cats{grid-template-columns:1fr}.nl-price-card{padding:36px 24px}.nl-sample-body,.nl-sample-head{padding-left:24px;padding-right:24px}}
+
+/* ---------- Learn mega-menu (full-width dropdown panel) ---------- */
+@media(min-width:1021px){
+.nav-item.mega-nav{position:static}
+.drop.mega{top:100%;left:50%;width:min(1120px,calc(100vw - 48px));min-width:0;padding:0;border-top:0;border-radius:0 0 18px 18px;box-shadow:0 32px 56px rgba(11,31,66,.14)}
+.drop.mega::before{content:"";position:absolute;left:0;right:0;top:-28px;height:28px}
+.mega-in{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:24px 56px;padding:38px 46px 42px}
+.mega-col{display:flex;flex-direction:column;gap:26px}
+.drop a.mega-item{display:block;padding:10px 12px;margin:-10px -12px;border-radius:10px}
+.drop a.mega-item:hover{background:var(--pale)}
+.mega-title{display:block;color:var(--navy);font-size:17.5px;font-weight:700;line-height:1.35}
+.mega-sub{display:block;color:var(--muted);font-size:14.5px;font-weight:400;line-height:1.55;margin-top:4px;font-family:"Hind Siliguri","Noto Sans Bengali",var(--serif)}
+.drop a.mega-promo{display:block;background:#F4F7FC;border:1px solid var(--line);border-radius:14px;padding:28px 30px;align-self:start}
+.drop a.mega-promo:hover{background:var(--pale);border-color:var(--steel)}
+.mega-promo-title{display:block;color:var(--navy);font-size:20px;font-weight:700;line-height:1.5;font-family:"Hind Siliguri","Noto Sans Bengali",var(--serif)}
+.mega-promo-link{display:block;color:var(--navy);font-size:15.5px;font-weight:700;margin-top:20px;font-family:"Hind Siliguri","Noto Sans Bengali",var(--serif)}
+}
+@media(max-width:1020px){
+.drop.mega .mega-in{display:block;padding:0}
+.drop.mega .mega-col{display:block}
+.drop a.mega-item{display:block;padding:9px 8px;margin:0}
+.mega-title{display:inline;color:var(--navy);font-size:15.5px;font-weight:600}
+.mega-sub{display:inline;color:var(--muted);font-size:13px;font-style:italic;margin-left:8px}
+.drop a.mega-promo{display:block;background:#F4F7FC;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:8px 0 4px}
+.mega-promo-title{display:block;color:var(--navy);font-size:16.5px;font-weight:700;line-height:1.5}
+.mega-promo-link{display:block;color:var(--navy);font-size:14.5px;font-weight:700;margin-top:8px}
+}

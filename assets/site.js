@@ -25,15 +25,19 @@
       var item = btn.closest(".nav-item");
       var willOpen = !item.classList.contains("open");
       closeAllDrops(item);
+      item.classList.remove("suppress");
       item.classList.toggle("open", willOpen);
       btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
     });
+  });
+  document.querySelectorAll(".nav-item").forEach(function(item){
+    item.addEventListener("mouseleave", function(){ item.classList.remove("suppress"); });
   });
   document.addEventListener("click", function(e){
     if (!e.target.closest(".nav-item") && !e.target.closest("#menuBtn")) closeAllDrops(null);
   });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") { closeAllDrops(null); if (nav) nav.classList.remove("open"); if (menuBtn) menuBtn.setAttribute("aria-expanded","false"); }
+    if (e.key === "Escape") { document.querySelectorAll(".nav-item").forEach(function(it){ it.classList.add("suppress"); }); closeAllDrops(null); if (nav) nav.classList.remove("open"); if (menuBtn) menuBtn.setAttribute("aria-expanded","false"); }
   });
   document.querySelectorAll(".faq-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
