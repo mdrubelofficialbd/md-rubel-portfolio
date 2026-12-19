@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
       amount: info.price,
       status: "initiated",
     });
-    recorded = ins.ok;
+    recorded = ins.ok; if(!ins.ok) console.error("order insert failed", ins.status, JSON.stringify(ins.data).slice(0,300));
   } catch (e) { recorded = false; }
 
   return lib.sendJson(res, 200, { payment_url: paymentUrl, invoice_id: invoiceId, recorded });
