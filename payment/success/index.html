@@ -97,8 +97,7 @@
   var product=q.get("product")||"";
   function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function manualLink(){
-    var back = product==="newsletter" ? "/newsletter/" : "/meta-master/#order";
-    return '<p class="pay-small">সমস্যা হলে ম্যানুয়ালি বিকাশে পেমেন্ট করে <a href="'+back+'">ফর্মে Transaction ID দিন</a>, অথবা rubel.sbmc1207@gmail.com-এ ইমেইল করুন।</p>';
+    return '<p class="pay-small">সমস্যা হলে rubel.sbmc1207@gmail.com-এ ইমেইল করুন — আপনার পেমেন্টের তথ্য পাঠালে ব্যবস্থা করা হবে।</p>';
   }
   function showPending(){
     card.innerHTML='<h1>পেমেন্ট যাচাই হচ্ছে</h1>'
