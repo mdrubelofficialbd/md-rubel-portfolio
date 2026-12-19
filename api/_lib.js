@@ -28,7 +28,9 @@ const PRODUCTS = {
     files: [
       { file: "meta-master-book.pdf", label: "Meta Master বই (PDF) ডাউনলোড করুন" },
       { file: "winning-creative-lab.pdf", label: "Winning Creative Lab (PDF) ডাউনলোড করুন" },
-      { file: "meta-master-bundle.zip", label: "Bundle-এর সব ফাইল (ZIP) ডাউনলোড করুন" },
+      { file: "meta-master-templates.pdf", label: "Templates Pack (PDF) ডাউনলোড করুন" },
+      { file: "meta-master-workbook.pdf", label: "Workbook ও Checklist (PDF) ডাউনলোড করুন" },
+      { file: "meta-master-calculator.xlsx", label: "Calculator (Excel) ডাউনলোড করুন" },
     ],
   },
   "meta-master-website": {
