@@ -84,7 +84,8 @@ async function sb(path, options) {
     method: (options && options.method) || "GET",
     headers: Object.assign({
       apikey: e.sbKey,
-      Authorization: "Bearer " + e.sbKey,
+      // New sb_secret_ keys authenticate via apikey only; legacy JWTs need Bearer too.
+      ...(e.sbKey.startsWith("sb_") ? {} : { Authorization: "Bearer " + e.sbKey }),
       "Content-Type": "application/json",
     }, (options && options.headers) || {}),
     body: options && options.body !== undefined ? JSON.stringify(options.body) : undefined,
