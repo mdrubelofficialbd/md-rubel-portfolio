@@ -733,3 +733,25 @@ form[hidden]{display:none!important}
 .mega-promo-title{display:block;color:var(--navy);font-size:16.5px;font-weight:700;line-height:1.5}
 .mega-promo-link{display:block;color:var(--navy);font-size:14.5px;font-weight:700;margin-top:8px}
 }
+
+/* ---------- UddoktaPay auto checkout + payment success ---------- */
+.auto-buy{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:#F4F7FC;border:1.5px solid var(--navy);border-radius:16px;padding:22px;margin:0 0 22px;text-align:left}
+.auto-buy h3{margin:0 0 6px;color:var(--navy);font-size:19px;line-height:1.4}
+.auto-buy p{margin:0 0 16px;color:var(--body);font-size:15px;line-height:1.65}
+.auto-buy .ab-field{margin-bottom:13px}
+.auto-buy label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.auto-buy input,.auto-buy select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink)}
+.auto-buy input:focus,.auto-buy select:focus{outline:2px solid var(--steel);outline-offset:1px}
+.auto-buy button{display:block;width:100%;box-sizing:border-box;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:15px 22px;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:16px}
+.auto-buy button:disabled{opacity:.6;cursor:wait}
+.auto-buy .ab-note{margin:12px 0 0;font-size:14.5px;color:#B3261E;min-height:1.2em}
+.manual-label{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-weight:700;color:var(--navy);font-size:16px;margin:26px 0 12px;text-align:left}
+.pay-wrap{max-width:720px;margin:0 auto;padding:72px 24px 96px;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;text-align:center}
+.pay-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:48px 36px;box-shadow:0 18px 44px rgba(21,49,91,.10)}
+.pay-card .fs-check{width:64px;height:64px;border-radius:50%;background:#E7F6EC;color:#1B7A43;font-size:32px;line-height:64px;margin:0 auto 20px}
+.pay-card h1{font-family:var(--disp),"Hind Siliguri",sans-serif;font-weight:400;text-transform:uppercase;color:var(--navy);font-size:clamp(30px,4.5vw,44px);line-height:1.1;margin:0 0 14px}
+.pay-card p{color:var(--body);font-size:17px;line-height:1.7;margin:0 auto 18px;max-width:520px}
+.pay-dl{display:block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16.5px;border-radius:999px;padding:16px 22px;margin:14px auto 0;max-width:480px}
+.pay-retry{display:inline-block;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 28px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+.pay-small{font-size:14.5px!important;color:var(--muted)!important}
+@media(max-width:600px){.pay-card{padding:36px 22px}.auto-buy{padding:18px}}

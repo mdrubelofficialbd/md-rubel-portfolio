@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light" />
 <title>Meta Master — বাংলা Meta Marketing গাইডবুক | Md. Rubel</title>
 <meta name="description" content="Meta Master: বেসিক থেকে অ্যাডভান্স পর্যন্ত সম্পূর্ণ বাংলা Meta Marketing গাইডবুক — ৪৯৭ পৃষ্ঠা, ৫৬টি চ্যাপ্টার। Facebook, Instagram ও WhatsApp অ্যাড শূন্য থেকে শিখুন। প্রথম ৪৮ পৃষ্ঠা ফ্রি ডাউনলোড করুন।" />
+
 <link rel="canonical" href="https://md-rubel-portfolio.vercel.app/meta-master/" />
 <meta name="google-site-verification" content="26q7EnNPvWkuMlicpltErVWYjWa76zA8MvRYfsuUDK8" />
 <meta property="og:title" content="Meta Master — বাংলা Meta Marketing গাইডবুক | Md. Rubel" />
@@ -272,7 +273,7 @@
       <h2>অর্ডার করুন</h2>
       <p>বিকাশে পেমেন্ট করে ফর্মটি পাঠান — পেমেন্ট মিলিয়ে দেখে PDF আপনার ইমেইলে পাঠিয়ে দেওয়া হবে।</p>
     </div>
-    <div class="mm-order">
+    <div class="auto-buy"><h3>এখনই কিনুন — অটো ডেলিভারি</h3><p>নাম আর ইমেইল দিয়ে পেমেন্ট করুন। বিকাশে পেমেন্ট নিশ্চিত হলেই সাথে সাথে ডাউনলোড পেজ খুলবে — অপেক্ষা করতে হবে না।</p><form class="auto-buy-form" data-product="meta-master-bundle" novalidate><div class="ab-field"><label for="abProduct">প্যাকেজ বেছে নিন</label><select id="abProduct" name="product"><option value="meta-master-book">Meta Master — সম্পূর্ণ বই (৳৩০০)</option><option value="meta-master-bundle" selected>Complete Toolkit Bundle (৳৩৫০)</option><option value="meta-master-website">Meta Master + ওয়েবসাইট তৈরি (৳৫,০০০)</option></select></div><div class="ab-field"><label>আপনার নাম</label><input name="full_name" type="text" autocomplete="name" placeholder="যেমন: মো. রুবেল" /></div><div class="ab-field"><label>ইমেইল</label><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div><button type="submit">এখনই কিনুন — অটো ডেলিভারি</button><p class="ab-note" role="alert"></p></form></div><p class="manual-label">অথবা ম্যানুয়ালি বিকাশে পেমেন্ট করে অর্ডার করুন:</p><div class="mm-order">
       <div>
         <ol class="mm-steps">
           <li><span class="snum">১</span><span>আপনার প্যাকেজ বেছে নিন — বই ৳৩০০, Bundle ৳৩৫০ অথবা বই + ওয়েবসাইট ৳৫,০০০।</span></li>
@@ -410,6 +411,38 @@
     }).catch(function(){
       if(note) note.textContent="দুঃখিত — অর্ডার পাঠানো যায়নি। সরাসরি rubel.sbmc1207@gmail.com-এ ইমেইল করে অর্ডার করুন।";
       btn.disabled=false; btn.textContent=original;
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll("form.auto-buy-form").forEach(function(form){
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var note=form.querySelector(".ab-note");
+      var btn=form.querySelector("button[type=submit]");
+      var name=form.querySelector("[name=full_name]").value.trim();
+      var email=form.querySelector("[name=email]").value.trim();
+      var product=form.getAttribute("data-product");
+      var sel=form.querySelector("[name=product]");
+      if(sel) product=sel.value;
+      if(!name){ note.textContent="অনুগ্রহ করে আপনার নাম দিন।"; return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ note.textContent="অনুগ্রহ করে সঠিক ইমেইল ঠিকানা দিন।"; return; }
+      btn.disabled=true; var original=btn.textContent; btn.textContent="পেমেন্ট পেজে নিয়ে যাচ্ছি…";
+      note.textContent="";
+      fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({product:product,full_name:name,email:email})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+      .then(function(x){
+        if(x.ok&&x.d.payment_url){ location.href=x.d.payment_url; return; }
+        throw new Error("checkout");
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent=original;
+        note.textContent="দুঃখিত — অটো পেমেন্ট এখন চালু করা যাচ্ছে না। নিচের ম্যানুয়াল বিকাশ ফর্মে অর্ডার করুন, অথবা rubel.sbmc1207@gmail.com-এ ইমেইল করুন।";
+      });
     });
   });
 })();

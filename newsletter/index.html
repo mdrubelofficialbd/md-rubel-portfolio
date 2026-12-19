@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light" />
 <title>Business Info Insight — সাপ্তাহিক ব্যবসায়িক নিউজলেটার | Md. Rubel</title>
 <meta name="description" content="Business Info Insight: Md. Rubel-এর সাপ্তাহিক বাংলা নিউজলেটার। প্রতি সপ্তাহে একটা ইমেইল — বিশ্বের সেরা ব্যবসার আইডিয়া, মার্কেটিং কৌশল আর AI আপডেট, বাংলাদেশে কাজে লাগানোর প্ল্যানসহ। বছরে মাত্র ৳২৯৯।" />
+
 <link rel="canonical" href="https://md-rubel-portfolio.vercel.app/newsletter/" />
 <meta name="google-site-verification" content="26q7EnNPvWkuMlicpltErVWYjWa76zA8MvRYfsuUDK8" />
 <meta property="og:title" content="Business Info Insight — সাপ্তাহিক ব্যবসায়িক নিউজলেটার | Md. Rubel" />
@@ -111,7 +112,7 @@
       <p class="nl-perweek">সপ্তাহে ৬ টাকারও কম।</p>
       <p class="nl-paymethod">বিকাশে পেমেন্ট।</p>
       <div id="nlBdBlock">
-        <p class="nl-pay-note"><b>বিকাশ (পার্সোনাল) 01860-014765</b> নম্বরে ২৯৯ টাকা Send Money করুন। তারপর নিচের ফর্মে আপনার বিকাশ নম্বর ও Transaction ID দিন — পেমেন্ট মিলিয়ে দেখে সাবস্ক্রিপশন চালু করা হবে।</p>
+        <div class="auto-buy"><h3>সাবস্ক্রাইব করুন — অটো চালু হবে</h3><p>নাম আর ইমেইল দিয়ে বিকাশে পেমেন্ট করুন। পেমেন্ট নিশ্চিত হলেই সাবস্ক্রিপশন সাথে সাথে চালু হবে।</p><form class="auto-buy-form" data-product="newsletter" novalidate><div class="ab-field"><label>আপনার নাম</label><input name="full_name" type="text" autocomplete="name" placeholder="যেমন: মো. রুবেল" /></div><div class="ab-field"><label>ইমেইল</label><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div><button type="submit">সাবস্ক্রাইব করুন — ২৯৯ টাকা/বছর</button><p class="ab-note" role="alert"></p></form></div><p class="manual-label">অথবা ম্যানুয়ালি বিকাশে পেমেন্ট করুন:</p><p class="nl-pay-note"><b>বিকাশ (পার্সোনাল) 01860-014765</b> নম্বরে ২৯৯ টাকা Send Money করুন। তারপর নিচের ফর্মে আপনার বিকাশ নম্বর ও Transaction ID দিন — পেমেন্ট মিলিয়ে দেখে সাবস্ক্রিপশন চালু করা হবে।</p>
         <form id="newsletterForm" novalidate>
           <div class="nl-field"><label for="nlName">আপনার নাম</label><input id="nlName" name="name" type="text" autocomplete="name" placeholder="যেমন: মো. রুবেল" /></div>
           <div class="nl-field"><label for="nlEmail">ইমেইল</label><input id="nlEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
@@ -242,6 +243,38 @@
 })();
 </script>
 </div>
+<script>
+(function(){
+  document.querySelectorAll("form.auto-buy-form").forEach(function(form){
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var note=form.querySelector(".ab-note");
+      var btn=form.querySelector("button[type=submit]");
+      var name=form.querySelector("[name=full_name]").value.trim();
+      var email=form.querySelector("[name=email]").value.trim();
+      var product=form.getAttribute("data-product");
+      var sel=form.querySelector("[name=product]");
+      if(sel) product=sel.value;
+      if(!name){ note.textContent="অনুগ্রহ করে আপনার নাম দিন।"; return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ note.textContent="অনুগ্রহ করে সঠিক ইমেইল ঠিকানা দিন।"; return; }
+      btn.disabled=true; var original=btn.textContent; btn.textContent="পেমেন্ট পেজে নিয়ে যাচ্ছি…";
+      note.textContent="";
+      fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({product:product,full_name:name,email:email})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+      .then(function(x){
+        if(x.ok&&x.d.payment_url){ location.href=x.d.payment_url; return; }
+        throw new Error("checkout");
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent=original;
+        note.textContent="দুঃখিত — অটো পেমেন্ট এখন চালু করা যাচ্ছে না। নিচের ম্যানুয়াল বিকাশ ফর্মে অর্ডার করুন, অথবা rubel.sbmc1207@gmail.com-এ ইমেইল করুন।";
+      });
+    });
+  });
+})();
+</script>
+
 </main>
 
 <footer><div class="wrap">

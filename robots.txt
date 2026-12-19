@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
 
 Sitemap: https://md-rubel-portfolio.vercel.app/sitemap.xml
