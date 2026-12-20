@@ -5,4 +5,68 @@ Disallow: /masterclass/
 Disallow: /payment/
 Disallow: /api/
 
+# AI answer-engine crawlers are welcome on public pages
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin.html
+Disallow: /masterclass/
+Disallow: /payment/
+Disallow: /api/
+
 Sitemap: https://md-rubel-portfolio.vercel.app/sitemap.xml
