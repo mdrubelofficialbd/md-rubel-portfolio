@@ -26,5 +26,12 @@
 
 ## Writing
 - Insights articles on digital marketing: https://md-rubel-portfolio.vercel.app/insights/
+- B2B leads: quality beats volume, every time: https://md-rubel-portfolio.vercel.app/insights/b2b-leads-quality-beats-volume/
+- Automate the follow-up, keep the conversation human: https://md-rubel-portfolio.vercel.app/insights/automate-the-follow-up/
+- Two posts a day, every day: https://md-rubel-portfolio.vercel.app/insights/two-posts-a-day/
+- Before you raise the ad budget, fix the funnel: https://md-rubel-portfolio.vercel.app/insights/fix-the-funnel-before-raising-ad-budget/
+- Answer the questions your buyers actually ask: https://md-rubel-portfolio.vercel.app/insights/answer-the-questions-your-buyers-ask/
+- ChatGPT for Marketing is here. What should a Bangladeshi business actually do?: https://md-rubel-portfolio.vercel.app/insights/chatgpt-for-marketing-what-it-means/
+
 - About Md. Rubel: https://md-rubel-portfolio.vercel.app/about/
 - Work and projects: https://md-rubel-portfolio.vercel.app/work/
