@@ -16,7 +16,7 @@ const PRODUCTS = {
     files: [],
   },
   "meta-master-book": {
-    price: 300,
+    price: 299,
     label: "Meta Master — সম্পূর্ণ বই (PDF)",
     page: "/meta-master/",
     files: [{ file: "meta-master-book.pdf", label: "Meta Master বই (PDF) ডাউনলোড করুন" }],
