@@ -33,6 +33,7 @@
 - Answer the questions your buyers actually ask: https://md-rubel-portfolio.vercel.app/insights/answer-the-questions-your-buyers-ask/
 - ChatGPT for Marketing is here. What should a Bangladeshi business actually do?: https://md-rubel-portfolio.vercel.app/insights/chatgpt-for-marketing-what-it-means/
 - Meta Ads or Google Ads first? A decision guide for businesses in Bangladesh: https://md-rubel-portfolio.vercel.app/insights/meta-ads-or-google-ads-first-bangladesh/
+- Meta's new AI image and video models are coming to your ads. What should you do now?: https://md-rubel-portfolio.vercel.app/insights/meta-muse-image-video-2-advantage-plus-creative/
 
 - About Md. Rubel: https://md-rubel-portfolio.vercel.app/about/
 - Work and projects: https://md-rubel-portfolio.vercel.app/work/
